@@ -1,0 +1,63 @@
+<html>
+<head>
+    <script>
+        function validateForm() {
+            var name = document.getElementById("name").value;
+            var email = document.getElementById("email").value;
+            var password = document.getElementById("password").value;
+            var phone = document.getElementById("phone").value;
+
+            if (name.length < 3) {
+                alert("Name must have at least 3 letters");
+                return false;
+            }
+
+            for (var i = 0; i < name.length; i++) {
+                if (name[i] >= '0' && name[i] <= '9') {
+                    alert("Name should not contain numbers");
+                    return false;
+                }
+            }
+
+            if (email.indexOf("@") == -1 || email.indexOf(".") == -1) {
+                alert("Enter a valid email address");
+                return false;
+            }
+
+            if (password.length < 8) {
+                alert("Password must be at least 8 characters");
+                return false;
+            }
+            if (phone.length != 10) {
+                alert("Phone number must be 10 digits");
+                return false;
+            }
+
+            for (var i = 0; i < phone.length; i++) {
+                if (phone[i] < '0' || phone[i] > '9') {
+                    alert("Phone number must contain only digits");
+                    return false;
+                }
+            }
+
+            alert("Form submitted successfully!");
+            return true;
+        }
+    </script>
+</head>
+<body>
+
+<h2>Registration Form</h2>
+
+<form onsubmit="return validateForm()">
+    Name: <input type="text" id="name"><br><br>
+    Email: <input type="text" id="email"><br><br>
+    Password: <input type="password" id="password"><br><br>
+    Phone Number: <input type="text" id="phone"><br><br>
+    Date of Birth: <input type="date"><br><br>
+
+    <input type="submit" value="Submit">
+</form>
+
+</body>
+</html>
